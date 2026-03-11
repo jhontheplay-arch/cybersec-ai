@@ -646,6 +646,179 @@
   }
   .ticker-dot { color: var(--cyan); }
 
+  /* ── CAPTURA DE DATOS ── */
+  .capture-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media(max-width:800px){ .capture-grid{ grid-template-columns:1fr; } }
+
+  .capture-panel {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    overflow: hidden;
+  }
+  .capture-panel-header {
+    background: rgba(0,255,136,.07);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--green);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .capture-panel-body { padding: 28px 24px; }
+
+  /* form styles */
+  .inc-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    color: var(--green2);
+    text-transform: uppercase;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(0,255,136,.03);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    font-size: 0.88rem;
+    padding: 10px 14px;
+    border-radius: 3px;
+    outline: none;
+    transition: border-color .3s;
+    width: 100%;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--green); }
+  .form-group select option { background: #040f0a; color: var(--text); }
+  .form-group textarea { min-height: 90px; resize: vertical; }
+
+  .severity-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sev-opt { display: none; }
+  .sev-label {
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    text-align: center;
+    cursor: pointer;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    border-radius: 3px;
+    transition: all .2s;
+    display: block;
+  }
+  .sev-opt:checked + .sev-label { border-color: var(--green); background: rgba(0,255,136,.1); color: var(--green); }
+  .sev-label.critical { color: var(--red); border-color: rgba(255,34,68,.3); }
+  .sev-opt:checked + .sev-label.critical { background: rgba(255,34,68,.08); border-color: var(--red); }
+
+  .submit-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .form-submit {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--bg);
+    background: var(--green);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all .3s;
+    text-transform: uppercase;
+  }
+  .form-submit:hover { background: var(--cyan); transform: translateY(-1px); }
+  .form-status {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    display: none;
+  }
+  .form-status.ok { color: var(--green); display: block; }
+  .form-status.err { color: var(--red); display: block; }
+
+  /* stats panel */
+  .stats-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+  .stat-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .stat-row-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+  .stat-row-label span:last-child { color: var(--green); }
+  .bar-track {
+    height: 6px;
+    background: rgba(0,255,136,.08);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--green);
+    transition: width 1.2s ease;
+  }
+  .bar-fill.red { background: var(--red); }
+  .bar-fill.cyan { background: var(--cyan); }
+  .bar-fill.yellow { background: var(--yellow); }
+
+  .prediction-box {
+    background: rgba(0,238,255,.04);
+    border: 1px solid rgba(0,238,255,.2);
+    border-left: 3px solid var(--cyan);
+    padding: 16px 18px;
+    border-radius: 3px;
+    margin-top: 4px;
+  }
+  .prediction-box .pred-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: var(--cyan);
+    margin-bottom: 8px;
+  }
+  .prediction-box p {
+    font-size: 0.85rem;
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .prediction-box strong { color: var(--cyan); }
+
+  .sheets-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    color: var(--green2);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 9px 16px;
+    border-radius: 3px;
+    transition: all .3s;
+    margin-top: 16px;
+    background: var(--panel);
+  }
+  .sheets-link-btn:hover { border-color: var(--green); color: var(--green); }
+
   /* ── FOOTER ── */
   footer {
     border-top: 1px solid var(--border);
@@ -745,6 +918,7 @@
     <a href="#features">Funciones</a>
     <a href="#steps">Metodología</a>
     <a href="#resources">Recursos</a>
+    <a href="#captura">Incidentes</a>
     <a href="#game-section">Juego</a>
     <a href="https://gemini.google.com/gem/1-eZZRHBj_VbQjPnGLC6baqu-eZTWkm-v?usp=sharing" target="_blank" class="nav-cta">Consultar IA ↗</a>
   </div>
@@ -926,6 +1100,139 @@
       </a>
 
     </div>
+  </div>
+</section>
+
+<!-- ── CAPTURA DE DATOS ── -->
+<section id="captura" style="background:linear-gradient(180deg,#030e09 0%,var(--bg) 100%)">
+  <div class="section-inner">
+    <div class="section-label">Paso 2 — Captura de Datos</div>
+    <h2 class="section-title">Reporte de <span>Incidentes</span> → Google Sheets</h2>
+    <p class="section-desc">
+      Registra incidentes de seguridad directamente aquí. Los datos se envían a Google Sheets
+      y la GEM los analiza para generar el reporte semanal predictivo.
+    </p>
+
+    <div class="capture-grid">
+
+      <!-- FORMULARIO REAL GOOGLE FORMS -->
+      <div class="capture-panel">
+        <div class="capture-panel-header">
+          📝 REPORTE DE INCIDENTE — GOOGLE FORMS OFICIAL
+        </div>
+        <div style="background:#fff;border-radius:0 0 3px 3px;overflow:hidden;">
+          <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLSckPt-AOCas5kf0bOJu9NmuyENr16Y91JQGFOADU4V_P85KpA/viewform?embedded=true"
+            width="100%"
+            height="886"
+            frameborder="0"
+            marginheight="0"
+            marginwidth="0"
+            style="display:block;min-height:886px;"
+            title="Formulario de reporte de incidentes de seguridad">
+            Cargando…
+          </iframe>
+        </div>
+        <div style="padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSckPt-AOCas5kf0bOJu9NmuyENr16Y91JQGFOADU4V_P85KpA/viewform?usp=publish-editor"
+             target="_blank" class="sheets-link-btn" style="margin-top:0">
+            ↗ Abrir formulario en pantalla completa
+          </a>
+          <a href="https://docs.google.com/spreadsheets/d/1whuIN3Z9-NlJfTVZpWqKD5xQq1lUVS6mRAnFoHN3ecQ/edit?usp=sharing"
+             target="_blank" class="sheets-link-btn" style="margin-top:0">
+            📊 Ver respuestas en Google Sheets
+          </a>
+        </div>
+      </div>
+
+      <!-- PANEL ESTADÍSTICAS SIMULADAS + PREDICCIÓN -->
+      <div>
+        <div class="capture-panel" style="margin-bottom:20px">
+          <div class="capture-panel-header">
+            📊 DASHBOARD — INCIDENTES ESTA SEMANA
+          </div>
+          <div class="capture-panel-body">
+            <div class="stats-list">
+              <div class="stat-row">
+                <div class="stat-row-label"><span>Phishing / Correo sospechoso</span><span id="b1v">7 casos</span></div>
+                <div class="bar-track"><div class="bar-fill red" id="b1" style="width:70%"></div></div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-row-label"><span>Acceso no autorizado</span><span id="b2v">4 casos</span></div>
+                <div class="bar-track"><div class="bar-fill yellow" id="b2" style="width:40%"></div></div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-row-label"><span>Malware / Virus</span><span id="b3v">3 casos</span></div>
+                <div class="bar-track"><div class="bar-fill cyan" id="b3" style="width:30%"></div></div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-row-label"><span>Contraseña comprometida</span><span id="b4v">2 casos</span></div>
+                <div class="bar-track"><div class="bar-fill" id="b4" style="width:20%"></div></div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-row-label"><span>Fuga de información</span><span id="b5v">1 caso</span></div>
+                <div class="bar-track"><div class="bar-fill" id="b5" style="width:10%"></div></div>
+              </div>
+            </div>
+            <div style="font-family:'Share Tech Mono',monospace;font-size:0.7rem;color:var(--muted);letter-spacing:1px">
+              TOTAL ESTA SEMANA: <span id="total-count" style="color:var(--green)">17</span> incidentes registrados
+            </div>
+          </div>
+        </div>
+
+        <!-- PREDICCIÓN GEM -->
+        <div class="capture-panel">
+          <div class="capture-panel-header">
+            🔮 ANÁLISIS PREDICTIVO — GEM IA
+          </div>
+          <div class="capture-panel-body">
+            <div class="prediction-box">
+              <div class="pred-label">▶ PROYECCIÓN PRÓXIMA SEMANA</div>
+              <p>
+                Basado en los <strong>17 incidentes registrados</strong> esta semana,
+                con tendencia al alza del <strong>+23% en phishing</strong>,
+                se proyecta que la próxima semana podrían registrarse entre
+                <strong>19 y 22 incidentes</strong>. Se recomienda
+                priorizar capacitación en identificación de correos fraudulentos
+                y reforzar los controles de acceso en el área de Contabilidad.
+              </p>
+            </div>
+            <a href="https://gemini.google.com/gem/1-eZZRHBj_VbQjPnGLC6baqu-eZTWkm-v?usp=sharing"
+               target="_blank" class="sheets-link-btn">
+              🤖 Consultar GEM con mis datos actuales ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end capture-grid -->
+
+    <!-- instrucción Google Forms real -->
+    <div style="margin-top:28px;border:1px solid rgba(0,238,255,.2);background:rgba(0,238,255,.03);padding:24px 28px;border-left:3px solid var(--cyan)">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:0.68rem;letter-spacing:3px;color:var(--cyan);margin-bottom:10px">
+        📋 FORMULARIO OFICIAL EN GOOGLE FORMS (vinculado a Sheets)
+      </div>
+      <p style="font-size:0.88rem;color:var(--muted);line-height:1.6;margin-bottom:16px">
+        Usa el formulario oficial de Google Forms conectado directamente a Google Sheets
+        para que los registros queden almacenados automáticamente en la base de datos.
+        La GEM puede analizar esa hoja y generar el reporte predictivo semanal.
+      </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSckPt-AOCas5kf0bOJu9NmuyENr16Y91JQGFOADU4V_P85KpA/viewform?usp=publish-editor"
+           target="_blank" class="btn-primary" style="font-size:0.75rem;padding:11px 22px">
+          📝 Abrir Formulario Google Forms
+        </a>
+        <a href="https://docs.google.com/spreadsheets/d/1whuIN3Z9-NlJfTVZpWqKD5xQq1lUVS6mRAnFoHN3ecQ/edit?usp=sharing"
+           target="_blank" class="btn-outline" style="font-size:0.75rem;padding:11px 22px">
+          📊 Ver Hoja de Cálculo Sheets
+        </a>
+        <a href="https://gemini.google.com/gem/1-eZZRHBj_VbQjPnGLC6baqu-eZTWkm-v?usp=sharing"
+           target="_blank" class="btn-outline" style="font-size:0.75rem;padding:11px 22px;color:var(--cyan);border-color:rgba(0,238,255,.3)">
+          🤖 Analizar con GEM
+        </a>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -1322,7 +1629,74 @@ function showResults() {
   document.getElementById('q-display').textContent = '10/10';
 }
 
-/* ── SCROLL REVEAL ── */
+/* ── INCIDENT FORM ── */
+const incidents = [];
+
+function submitIncident() {
+  const nombre = document.getElementById('f-nombre').value.trim();
+  const area   = document.getElementById('f-area').value.trim();
+  const tipo   = document.getElementById('f-tipo').value;
+  const desc   = document.getElementById('f-desc').value.trim();
+  const sev    = document.querySelector('input[name="sev"]:checked');
+  const status = document.getElementById('form-status');
+
+  if (!nombre || !area || !tipo || !desc || !sev) {
+    status.textContent = '⚠ Completa todos los campos antes de enviar.';
+    status.className = 'form-status err';
+    return;
+  }
+
+  const record = {
+    fecha: new Date().toLocaleDateString('es-CO'),
+    hora:  new Date().toLocaleTimeString('es-CO', {hour:'2-digit',minute:'2-digit'}),
+    nombre, area, tipo, desc,
+    severidad: sev.value
+  };
+  incidents.push(record);
+
+  // Update dashboard counts
+  updateDashboard();
+
+  // Clear form
+  ['f-nombre','f-area','f-desc'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('f-tipo').value = '';
+  if (sev) sev.checked = false;
+
+  status.textContent = `✓ Incidente registrado — ${record.fecha} ${record.hora}`;
+  status.className = 'form-status ok';
+  setTimeout(() => status.className = 'form-status', 4000);
+}
+
+function updateDashboard() {
+  const counts = {};
+  incidents.forEach(r => { counts[r.tipo] = (counts[r.tipo]||0)+1; });
+  const total = incidents.length;
+
+  // Map types to bars
+  const map = {
+    'Phishing / Correo sospechoso': {id:'b1', base:7},
+    'Acceso no autorizado':         {id:'b2', base:4},
+    'Malware / Virus detectado':    {id:'b3', base:3},
+    'Contraseña comprometida':      {id:'b4', base:2},
+    'Fuga de información':          {id:'b5', base:1},
+  };
+
+  Object.entries(map).forEach(([tipo, cfg]) => {
+    const extra = counts[tipo] || 0;
+    const val = cfg.base + extra;
+    const totalAll = 17 + incidents.length;
+    const pct = Math.min(Math.round((val / totalAll) * 100), 100);
+    const bar = document.getElementById(cfg.id);
+    const lbl = document.getElementById(cfg.id + 'v');
+    if (bar) bar.style.width = pct + '%';
+    if (lbl) lbl.textContent = val + (val===1?' caso':' casos');
+  });
+
+  const tc = document.getElementById('total-count');
+  if (tc) tc.textContent = 17 + total;
+}
+
+
 const observer = new IntersectionObserver(entries => {
   entries.forEach(e => {
     if (e.isIntersecting) {
